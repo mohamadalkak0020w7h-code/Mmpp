@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>صانع السيرة الذاتية الاحترافي - تطوير المهندس السوري محمد سليم القاق</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .font-en { font-family: 'Inter', sans-serif; }
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splash-screen.hidden-splash {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #cv-paper {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      position: relative;
+      transform-origin: top center;
+    }
+    #toast-box {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 9000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    #toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #cv-paper, #cv-paper * { visibility: visible; }
+      #cv-paper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 210mm !important;
+        min-height: 297mm !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-24">
+
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <div class="w-20 h-20 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-5 shadow-2xl">
+      <svg class="w-11 h-11 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+    </div>
+    <h1 class="text-2xl font-extrabold tracking-tight mb-1">صانع السيرة الذاتية الاحترافي</h1>
+    <p class="text-teal-200 text-sm mb-6">Pro CV Maker & ATS Builder</p>
+    <div class="bg-white/10 border border-white/15 rounded-2xl px-5 py-3.5 text-center max-w-xs mx-4 backdrop-blur-sm">
+      <p class="text-xs text-slate-300 mb-1">هذا البرنامج من تطوير</p>
+      <p class="text-base font-bold text-white">المهندس السوري محمد سليم القاق</p>
+      <p class="text-xs text-teal-300 mt-1.5 font-semibold" dir="ltr">الدعم الفني: 0994782834</p>
+    </div>
+    <button onclick="closeSplash()" class="mt-7 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-8 py-2.5 rounded-full text-sm shadow-lg transition">
+      ابدأ الآن
+    </button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-box">تم الحفظ بنجاح</div>
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-md">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 font-extrabold text-sm">
+          CV
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold leading-tight">صانع السيرة الذاتية الاحترافي</h1>
+          <p class="text-[11px] text-teal-300 font-medium">تطوير المهندس السوري محمد سليم القاق</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="openProfilesModal()" title="إدارة السير الذاتية" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+          <span>📁</span>
+          <span id="current-profile-badge" class="max-w-[75px] truncate">السيرة 1</span>
+        </button>
+        <button onclick="openAboutModal()" title="حول التطبيق والدعم الفني" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">
+          الدعم الفني
+        </button>
+      </div>
+    </div>
+
+    <!-- CV Strength & ATS Score Bar -->
+    <div class="bg-slate-800/90 border-t border-slate-700/80 px-4 py-2">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <button onclick="toggleTipsPanel()" class="flex items-center gap-1.5 font-bold text-slate-200 hover:text-teal-300">
+            <span>قوة السيرة وجاهزية ATS:</span>
+            <span id="cv-score-text" class="text-teal-400 font-extrabold">0%</span>
+            <span class="text-[10px] bg-slate-700 px-1.5 py-0.5 rounded text-slate-300">نصائح ▼</span>
+          </button>
+          <span id="cv-score-label" class="text-[11px] text-amber-300 font-semibold">تحتاج إكمال البيانات</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+          <div id="cv-score-bar" class="h-full bg-gradient-to-l from-teal-400 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="ats-tips-panel" class="hidden mt-2 pt-2 border-t border-slate-700 text-[11px] text-slate-300 space-y-1"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-3 pt-3">
+
+    <!-- Navigation Tabs -->
+    <div class="grid grid-cols-2 gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 mb-3">
+      <button id="tab-btn-edit" onclick="switchMainTab('edit')" class="py-2.5 rounded-xl text-sm font-extrabold bg-slate-900 text-white shadow transition">
+        ✏️ إدخال وتعديل البيانات
+      </button>
+      <button id="tab-btn-preview" onclick="switchMainTab('preview')" class="py-2.5 rounded-xl text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition">
+        📄 المعاينة وتحميل PDF
+      </button>
+    </div>
+
+    <!-- EDITOR VIEW -->
+    <section id="view-edit" class="space-y-3">
+      <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold text-slate-600">أدوات سريعة:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="fillDemoData()" class="text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 px-2.5 py-1.5 rounded-lg hover:bg-teal-100">
+            ✨ تعبئة مثال تجريبي
+          </button>
+          <button onclick="resetCurrentCV()" class="text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-lg hover:bg-rose-100">
+            🗑️ مسح الحقول
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. Personal Info -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h2 class="font-extrabold text-slate-800 text-sm flex items-center gap-1.5">
+            <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs flex items-center justify-center">1</span>
+            المعلومات الشخصية والصورة
+          </h2>
+          <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-lg">
+            📷 رفع صورة
+            <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div id="photo-preview-row" class="hidden items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200">
+          <img id="editor-photo-thumb" src="" alt="صورة" class="w-12 h-12 rounded-full object-cover border border-slate-300" />
+          <div class="flex-1 text-xs text-slate-600">تم إرفاق الصورة الشخصية</div>
+          <button onclick="removePhoto()" class="text-xs text-rose-600 font-bold px-2 py-1">حذف</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">الاسم الكامل *</label>
+            <input id="inp-fullName" oninput="updateField('fullName', this.value)" type="text" placeholder="مثال: محمد سليم القاق" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المسمى الوظيفي *</label>
+            <input id="inp-jobTitle" oninput="updateField('jobTitle', this.value)" type="text" placeholder="مثال: مهندس برمجيات / محاسب إداري" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف *</label>
+            <input id="inp-phone" oninput="updateField('phone', this.value)" type="tel" dir="ltr" placeholder="+963 994 782 834" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-right focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">البريد الإلكتروني *</label>
+            <input id="inp-email" oninput="updateField('email', this.value)" type="email" dir="ltr" placeholder="name@example.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-right focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المدينة / البلد</label>
+            <input id="inp-location" oninput="updateField('location', this.value)" type="text" placeholder="سوريا" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">رابط LinkedIn أو معرض الأعمال</label>
+            <input id="inp-linkedin" oninput="updateField('linkedin', this.value)" type="text" dir="ltr" placeholder="linkedin.com/in/username" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-right focus:outline-none focus:border-teal-600" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Summary -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space
